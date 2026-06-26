@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  weather-collector:
+    # Nome da imagem que será construída localmente
+    image: weather-collector:latest
+
+    # Constrói a imagem a partir do Dockerfile nesta pasta
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: weather-collector
+
+    # ── Volume compartilhado ────────────────────────────────────────────────
+    # ./data  → pasta criada automaticamente no HOST (ao lado do compose)
+    # /data   → caminho DENTRO do container onde o script salva o CSV
+    # Isso garante que o arquivo persiste mesmo após o container parar.
+    volumes:
+      - ./data:/data
+
+    # O container termina sozinho após a coleta; restart: "no" é o padrão
+    restart: "no"

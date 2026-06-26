@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Meteorologico - 10 Cidades Brasileiras</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background:#f0f2f5; color:#333; margin:0; padding:20px; }
+  h1 { color:#1a5276; text-align:center; font-size:2em; margin-bottom:4px; }
+  .subtitle { text-align:center; color:#666; margin-bottom:30px; }
+  .cards { display:flex; gap:20px; justify-content:center; margin-bottom:30px; flex-wrap:wrap; }
+  .card { background:#1a5276; color:white; border-radius:12px; padding:24px 36px; text-align:center; min-width:160px; }
+  .card .num { font-size:3em; font-weight:bold; }
+  .card .lbl { font-size:0.9em; opacity:0.85; margin-top:6px; }
+  .section { background:white; border-radius:12px; padding:24px; margin-bottom:24px; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+  h2 { color:#1a5276; margin-top:0; }
+  .bar-row { display:flex; align-items:center; margin:10px 0; }
+  .bar-label { width:150px; font-size:0.9em; flex-shrink:0; font-weight:500; }
+  .bar { background:linear-gradient(90deg,#2980b9,#1a5276); color:white; font-size:0.85em; padding:7px 12px; border-radius:4px; min-width:40px; white-space:nowrap; }
+  table { width:100%; border-collapse:collapse; font-size:0.87em; }
+  th { background:#1a5276; color:white; padding:10px 8px; text-align:left; }
+  td { padding:7px 8px; border-bottom:1px solid #eee; }
+  tr:nth-child(even) { background:#f8fbfe; }
+  tr:hover { background:#eaf4fb; }
+  .footer { text-align:center; color:#999; font-size:0.8em; margin-top:20px; }
+  .badge { display:inline-block; background:#e8f4fd; color:#1a5276; border-radius:4px; padding:2px 8px; font-size:0.8em; font-weight:600; }
+</style>
+</head>
+<body>
+
+<h1>🌦️ Dashboard Meteorológico</h1>
+<p class="subtitle">Previsão 7 dias · 10 Cidades Brasileiras · Fonte: <strong>Open-Meteo API</strong> · Coletado via Docker + Python</p>
+
+<!-- CARTÕES DE DESTAQUE -->
+<div class="cards">
+  <div class="card">
+    <div class="num">70</div>
+    <div class="lbl">Total de Registros</div>
+  </div>
+  <div class="card" style="background:#c0392b">
+    <div class="num">36.0°C</div>
+    <div class="lbl">Temp. Máxima (Belém)</div>
+  </div>
+  <div class="card" style="background:#2471a3">
+    <div class="num">5.5°C</div>
+    <div class="lbl">Temp. Mínima (Curitiba)</div>
+  </div>
+  <div class="card" style="background:#1e8449">
+    <div class="num">10</div>
+    <div class="lbl">Cidades / 7 Dias</div>
+  </div>
+</div>
+
+<!-- GRÁFICO DE BARRAS -->
+<div class="section">
+  <h2>📊 Temperatura Máxima Média por Cidade (°C)</h2>
+  <div class="bar-row">
+    <span class="bar-label">Belém (PA)</span>
+    <div class="bar" style="width:100%">35.0°C</div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">Manaus (AM)</span>
+    <div class="bar" style="width:97%">33.9°C</div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">Fortaleza (CE)</span>
+    <div class="bar" style="width:94%">33.1°C</div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">Recife (PE)</span>
+    <div class="bar" style="width:91%">31.9°C</div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">Salvador (BA)</span>
+    <div class="bar" style="width:89%">31.2°C</div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">Brasília (DF)</span>
+    <div class="bar" style="width:70%">24.4°C</div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">Rio de Janeiro (RJ)</span>
+    <div class="bar" style="width:76%">26.7°C</div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">São Paulo (SP)</span>
+    <div class="bar" style="width:61%">21.4°C</div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">Curitiba (PR)</span>
+    <div class="bar" style="width:47%">16.3°C</div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">Porto Alegre (RS)</span>
+    <div class="bar" style="width:47%">16.3°C</div>
+  </div>
+</div>
+
+<!-- TABELA COMPLETA -->
+<div class="section">
+  <h2>📋 Dados Completos — 70 Registros</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Cidade</th><th>UF</th><th>Data</th>
+        <th>Temp. Máx (°C)</th><th>Temp. Mín (°C)</th>
+        <th>Precip. (mm)</th><th>Vento (km/h)</th><th>Condição</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>São Paulo</td><td>SP</td><td>2025-06-25</td><td>22.6</td><td>15.7</td><td>0</td><td>28.7</td><td>Chuva leve</td></tr>
+      <tr><td>São Paulo</td><td>SP</td><td>2025-06-26</td><td>20.3</td><td>15.1</td><td>0</td><td>24.6</td><td>Chuva moderada</td></tr>
+      <tr><td>São Paulo</td><td>SP</td><td>2025-06-27</td><td>22.7</td><td>16.2</td><td>0</td><td>31.6</td><td>Predominantemente limpo</td></tr>
+      <tr><td>São Paulo</td><td>SP</td><td>2025-06-28</td><td>22.5</td><td>16.4</td><td>0</td><td>8.6</td><td>Nublado</td></tr>
+      <tr><td>São Paulo</td><td>SP</td><td>2025-06-29</td><td>21.2</td><td>12.0</td><td>20.3</td><td>23.8</td><td>Nublado</td></tr>
+      <tr><td>São Paulo</td><td>SP</td><td>2025-06-30</td><td>19.7</td><td>10.3</td><td>0</td><td>25.2</td><td>Chuva moderada</td></tr>
+      <tr><td>São Paulo</td><td>SP</td><td>2025-07-01</td><td>20.9</td><td>10.5</td><td>0</td><td>35.3</td><td>Nublado</td></tr>
+      <tr><td>Rio de Janeiro</td><td>RJ</td><td>2025-06-25</td><td>26.1</td><td>18.5</td><td>0</td><td>28.5</td><td>Chuva moderada</td></tr>
+      <tr><td>Rio de Janeiro</td><td>RJ</td><td>2025-06-26</td><td>28.8</td><td>19.5</td><td>0</td><td>10.7</td><td>Nublado</td></tr>
+      <tr><td>Rio de Janeiro</td><td>RJ</td><td>2025-06-27</td><td>26.6</td><td>16.8</td><td>0</td><td>34.5</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Rio de Janeiro</td><td>RJ</td><td>2025-06-28</td><td>25.8</td><td>15.2</td><td>0</td><td>12.4</td><td>Chuva leve</td></tr>
+      <tr><td>Rio de Janeiro</td><td>RJ</td><td>2025-06-29</td><td>28.1</td><td>18.5</td><td>10.2</td><td>10.0</td><td>Predominantemente limpo</td></tr>
+      <tr><td>Rio de Janeiro</td><td>RJ</td><td>2025-06-30</td><td>26.2</td><td>19.4</td><td>14.8</td><td>17.7</td><td>Predominantemente limpo</td></tr>
+      <tr><td>Rio de Janeiro</td><td>RJ</td><td>2025-07-01</td><td>25.6</td><td>20.3</td><td>0</td><td>32.7</td><td>Nublado</td></tr>
+      <tr><td>Brasília</td><td>DF</td><td>2025-06-25</td><td>24.4</td><td>15.2</td><td>0</td><td>39.0</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Brasília</td><td>DF</td><td>2025-06-26</td><td>25.9</td><td>20.1</td><td>0</td><td>31.9</td><td>Parcialmente nublado</td></tr>
+      <tr><td>Brasília</td><td>DF</td><td>2025-06-27</td><td>22.4</td><td>14.2</td><td>0</td><td>39.0</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Brasília</td><td>DF</td><td>2025-06-28</td><td>23.5</td><td>12.4</td><td>0</td><td>10.3</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Brasília</td><td>DF</td><td>2025-06-29</td><td>23.7</td><td>12.2</td><td>0</td><td>22.1</td><td>Céu limpo</td></tr>
+      <tr><td>Brasília</td><td>DF</td><td>2025-06-30</td><td>26.9</td><td>16.1</td><td>0</td><td>13.4</td><td>Chuva leve</td></tr>
+      <tr><td>Brasília</td><td>DF</td><td>2025-07-01</td><td>24.3</td><td>15.9</td><td>0</td><td>9.5</td><td>Nublado</td></tr>
+      <tr><td>Salvador</td><td>BA</td><td>2025-06-25</td><td>32.8</td><td>24.1</td><td>0</td><td>37.5</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Salvador</td><td>BA</td><td>2025-06-26</td><td>31.7</td><td>24.5</td><td>0</td><td>20.3</td><td>Chuva leve</td></tr>
+      <tr><td>Salvador</td><td>BA</td><td>2025-06-27</td><td>30.5</td><td>25.1</td><td>0</td><td>25.6</td><td>Céu limpo</td></tr>
+      <tr><td>Salvador</td><td>BA</td><td>2025-06-28</td><td>29.5</td><td>22.9</td><td>0</td><td>7.5</td><td>Predominantemente limpo</td></tr>
+      <tr><td>Salvador</td><td>BA</td><td>2025-06-29</td><td>30.1</td><td>21.3</td><td>18.2</td><td>13.5</td><td>Nublado</td></tr>
+      <tr><td>Salvador</td><td>BA</td><td>2025-06-30</td><td>31.3</td><td>25.6</td><td>11.1</td><td>19.4</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Salvador</td><td>BA</td><td>2025-07-01</td><td>32.5</td><td>20.6</td><td>2.9</td><td>30.5</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Fortaleza</td><td>CE</td><td>2025-06-25</td><td>34.4</td><td>28.1</td><td>11.5</td><td>11.4</td><td>Nublado</td></tr>
+      <tr><td>Fortaleza</td><td>CE</td><td>2025-06-26</td><td>32.3</td><td>24.2</td><td>0</td><td>6.8</td><td>Chuva leve</td></tr>
+      <tr><td>Fortaleza</td><td>CE</td><td>2025-06-27</td><td>34.9</td><td>23.4</td><td>0</td><td>19.2</td><td>Nublado</td></tr>
+      <tr><td>Fortaleza</td><td>CE</td><td>2025-06-28</td><td>31.7</td><td>26.3</td><td>9.8</td><td>14.3</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Fortaleza</td><td>CE</td><td>2025-06-29</td><td>33.6</td><td>23.7</td><td>18.4</td><td>10.4</td><td>Parcialmente nublado</td></tr>
+      <tr><td>Fortaleza</td><td>CE</td><td>2025-06-30</td><td>30.5</td><td>20.3</td><td>0</td><td>7.0</td><td>Chuva leve</td></tr>
+      <tr><td>Fortaleza</td><td>CE</td><td>2025-07-01</td><td>34.4</td><td>25.7</td><td>0</td><td>34.8</td><td>Céu limpo</td></tr>
+      <tr><td>Manaus</td><td>AM</td><td>2025-06-25</td><td>34.4</td><td>27.8</td><td>0</td><td>25.3</td><td>Céu limpo</td></tr>
+      <tr><td>Manaus</td><td>AM</td><td>2025-06-26</td><td>34.4</td><td>25.3</td><td>0</td><td>12.1</td><td>Chuva moderada</td></tr>
+      <tr><td>Manaus</td><td>AM</td><td>2025-06-27</td><td>33.0</td><td>27.1</td><td>16.3</td><td>16.1</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Manaus</td><td>AM</td><td>2025-06-28</td><td>34.9</td><td>25.6</td><td>0</td><td>7.6</td><td>Predominantemente limpo</td></tr>
+      <tr><td>Manaus</td><td>AM</td><td>2025-06-29</td><td>33.1</td><td>25.7</td><td>0</td><td>17.9</td><td>Predominantemente limpo</td></tr>
+      <tr><td>Manaus</td><td>AM</td><td>2025-06-30</td><td>33.9</td><td>26.8</td><td>0</td><td>28.4</td><td>Chuva leve</td></tr>
+      <tr><td>Manaus</td><td>AM</td><td>2025-07-01</td><td>33.8</td><td>22.2</td><td>0</td><td>36.1</td><td>Chuva moderada</td></tr>
+      <tr><td>Recife</td><td>PE</td><td>2025-06-25</td><td>32.2</td><td>23.0</td><td>0</td><td>29.1</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Recife</td><td>PE</td><td>2025-06-26</td><td>31.0</td><td>19.7</td><td>0</td><td>27.2</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Recife</td><td>PE</td><td>2025-06-27</td><td>30.5</td><td>20.1</td><td>0</td><td>10.7</td><td>Nublado</td></tr>
+      <tr><td>Recife</td><td>PE</td><td>2025-06-28</td><td>32.1</td><td>27.0</td><td>0</td><td>24.1</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Recife</td><td>PE</td><td>2025-06-29</td><td>31.6</td><td>23.6</td><td>0</td><td>36.5</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Recife</td><td>PE</td><td>2025-06-30</td><td>32.5</td><td>25.0</td><td>0</td><td>17.4</td><td>Chuva leve</td></tr>
+      <tr><td>Recife</td><td>PE</td><td>2025-07-01</td><td>33.2</td><td>23.9</td><td>0</td><td>35.3</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Porto Alegre</td><td>RS</td><td>2025-06-25</td><td>17.2</td><td>12.0</td><td>0</td><td>32.4</td><td>Nublado</td></tr>
+      <tr><td>Porto Alegre</td><td>RS</td><td>2025-06-26</td><td>17.4</td><td>6.7</td><td>0</td><td>18.4</td><td>Céu limpo</td></tr>
+      <tr><td>Porto Alegre</td><td>RS</td><td>2025-06-27</td><td>17.1</td><td>6.4</td><td>0</td><td>33.7</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Porto Alegre</td><td>RS</td><td>2025-06-28</td><td>14.1</td><td>7.7</td><td>0</td><td>38.8</td><td>Parcialmente nublado</td></tr>
+      <tr><td>Porto Alegre</td><td>RS</td><td>2025-06-29</td><td>15.4</td><td>5.6</td><td>0</td><td>37.9</td><td>Céu limpo</td></tr>
+      <tr><td>Porto Alegre</td><td>RS</td><td>2025-06-30</td><td>16.8</td><td>7.7</td><td>0</td><td>8.8</td><td>Nublado</td></tr>
+      <tr><td>Porto Alegre</td><td>RS</td><td>2025-07-01</td><td>16.4</td><td>8.3</td><td>0</td><td>18.5</td><td>Chuva leve</td></tr>
+      <tr><td>Curitiba</td><td>PR</td><td>2025-06-25</td><td>14.8</td><td>6.7</td><td>0</td><td>17.7</td><td>Céu limpo</td></tr>
+      <tr><td>Curitiba</td><td>PR</td><td>2025-06-26</td><td>18.0</td><td>8.6</td><td>0</td><td>30.2</td><td>Parcialmente nublado</td></tr>
+      <tr><td>Curitiba</td><td>PR</td><td>2025-06-27</td><td>16.2</td><td>8.9</td><td>0</td><td>11.7</td><td>Chuva moderada</td></tr>
+      <tr><td>Curitiba</td><td>PR</td><td>2025-06-28</td><td>18.1</td><td>6.8</td><td>0</td><td>19.2</td><td>Pancadas de chuva leves</td></tr>
+      <tr><td>Curitiba</td><td>PR</td><td>2025-06-29</td><td>13.5</td><td>5.5</td><td>0</td><td>21.3</td><td>Nublado</td></tr>
+      <tr><td>Curitiba</td><td>PR</td><td>2025-06-30</td><td>16.7</td><td>6.1</td><td>0</td><td>28.1</td><td>Parcialmente nublado</td></tr>
+      <tr><td>Curitiba</td><td>PR</td><td>2025-07-01</td><td>16.5</td><td>9.2</td><td>0</td><td>28.5</td><td>Predominantemente limpo</td></tr>
+      <tr><td>Belém</td><td>PA</td><td>2025-06-25</td><td>35.2</td><td>29.9</td><td>0</td><td>20.9</td><td>Chuva moderada</td></tr>
+      <tr><td>Belém</td><td>PA</td><td>2025-06-26</td><td>34.4</td><td>26.7</td><td>0</td><td>28.0</td><td>Céu limpo</td></tr>
+      <tr><td>Belém</td><td>PA</td><td>2025-06-27</td><td>36.0</td><td>24.8</td><td>0</td><td>11.2</td><td>Chuva moderada</td></tr>
+      <tr><td>Belém</td><td>PA</td><td>2025-06-28</td><td>33.3</td><td>26.6</td><td>21.3</td><td>9.7</td><td>Nublado</td></tr>
+      <tr><td>Belém</td><td>PA</td><td>2025-06-29</td><td>35.8</td><td>26.6</td><td>23.8</td><td>26.4</td><td>Chuva moderada</td></tr>
+      <tr><td>Belém</td><td>PA</td><td>2025-06-30</td><td>35.3</td><td>24.0</td><td>0</td><td>31.0</td><td>Nublado</td></tr>
+      <tr><td>Belém</td><td>PA</td><td>2025-07-01</td><td>34.7</td><td>23.8</td><td>7.3</td><td>26.9</td><td>Parcialmente nublado</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="footer">
+  Gerado por <strong>collect.py</strong> via <strong>Open-Meteo API</strong> ·
+  Executado em container <strong>Docker</strong> ·
+  Volume compartilhado <code>./data:/data</code> ·
+  70 registros · 10 cidades × 7 dias
+</p>
+</body>
+</html>
