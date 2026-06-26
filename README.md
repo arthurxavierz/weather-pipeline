@@ -56,9 +56,6 @@ Isso ira:
 ls -lh data/
 cat data/weather.csv
 ```
-
-Voce vera 70 registros (10 cidades x 7 dias de previsao).
-
 ---
 
 ## Estrutura do CSV
@@ -119,14 +116,4 @@ Open-Meteo -- https://open-meteo.com
 - Dados baseados em modelos meteorologicos oficiais (ECMWF, GFS, ICON)
 - Endpoint: https://api.open-meteo.com/v1/forecast
 
----
-
-## Video demonstrativo
-
-Link do YouTube: (substituir apos gravacao)
-
----
-
-## Autor
-
-Arthur Xavier -- arthurx318@gmail.com
+Desenvolvido por Arthur Xavier.
